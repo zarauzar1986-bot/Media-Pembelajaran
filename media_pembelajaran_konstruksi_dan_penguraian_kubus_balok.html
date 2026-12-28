@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Bangun Ruang: Kubus & Balok - Kelas 6 SD</title>
+    <!-- Mengimpor Font Ramah Anak dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. VARIABEL WARNA & TIPOGRAFI DASAR (RAMAH ANAK SD)
+           ========================================================================== */
+        :root {
+            --sky-blue: #38BDF8;
+            --sky-dark: #0284C7;
+            --sky-light: #E0F2FE;
+            --sun-yellow: #FACC15;
+            --sun-dark: #CA8A04;
+            --sun-light: #FEF9C3;
+            --leaf-green: #4ADE80;
+            --leaf-dark: #16A34A;
+            --leaf-light: #DCFCE7;
+            --tangerine: #FB923C;
+            --tangerine-dark: #EA580C;
+            --tangerine-light: #FFEDD5;
+            --lavender: #C084FC;
+            --lavender-dark: #9333EA;
+            --lavender-light: #F3E8FF;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --white: #FFFFFF;
+            --bg-pattern: #F0F9FF;
+            --shadow-soft: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-btn: 0 5px 0px rgba(0, 0, 0, 0.15);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-pattern);
+            /* Latar belakang pola titik dan awan lembut */
+            background-image: 
+                radial-gradient(#BAE6FD 2px, transparent 2px),
+                radial-gradient(#E0F2FE 2px, var(--bg-pattern) 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Baloo 2', cursive;
+            line-height: 1.25;
+        }
+
+        h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; }
+        h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 700; }
+        h3 { font-size: clamp(20px, 3vw, 26px); font-weight: 700; }
+
+        /* ==========================================================================
+           2. MENU NAVIGASI UTAMA (SELALU TERLIHAT)
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--sky-light);
+            padding: 10px 16px;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--sky-dark);
+            background: var(--sky-light);
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 4px 2px;
+            scrollbar-width: none;
+            max-width: 100%;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            border: none;
+            background: #F1F5F9;
+            color: var(--text-muted);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 8px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            background: var(--sky-light);
+            color: var(--sky-dark);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--sky-blue);
+            color: var(--white);
+            box-shadow: 0 3px 0 var(--sky-dark);
+        }
+
+        .nav-btn.teacher-btn {
+            background: var(--lavender-light);
+            color: var(--lavender-dark);
+            border: 2px dashed var(--lavender);
+        }
+        .nav-btn.teacher-btn.active {
+            background: var(--lavender-dark);
+            color: var(--white);
+            border-style: solid;
+        }
+
+        /* ==========================================================================
+           3. CONTAINER & KARTU UTAMA
+           ========================================================================== */
+        .container {
+            max-width: 980px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .section-view {
+            display: none;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-view.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 3px solid #E2E8F0;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           4. MASKOT & BALON SAPAAN
+           ========================================================================== */
+        .mascot-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, var(--sun-light), #FFFBEB);
+            border: 3px solid var(--sun-yellow);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 0 rgba(250, 204, 21, 0.3);
+        }
+
+        .mascot-avatar {
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
+            animation: floatBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .mascot-speech {
+            font-size: 18px;
+            font-weight: 700;
+            color: #713F12;
+        }
+
+        /* ==========================================================================
+           5. TOMBOL INTERAKTIF RAMAH ANAK
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none !important;
+        }
+
+        .btn-primary {
+            background: var(--sky-blue);
+            color: var(--white);
+            box-shadow: 0 5px 0 var(--sky-dark);
+        }
+        .btn-primary:hover { background: #0EA5E9; }
+
+        .btn-success {
+            background: var(--leaf-green);
+            color: #064E3B;
+            box-shadow: 0 5px 0 var(--leaf-dark);
+        }
+        .btn-success:hover { background: #22C55E; color: var(--white); }
+
+        .btn-warning {
+            background: var(--sun-yellow);
+            color: #713F12;
+            box-shadow: 0 5px 0 var(--sun-dark);
+        }
+        .btn-warning:hover { background: #EAB308; }
+
+        .btn-orange {
+            background: var(--tangerine);
+            color: var(--white);
+            box-shadow: 0 5px 0 var(--tangerine-dark);
+        }
+        .btn-orange:hover { background: #F97316; }
+
+        .btn-purple {
+            background: var(--lavender);
+            color: var(--white);
+            box-shadow: 0 5px 0 var(--lavender-dark);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--sky-dark);
+            border: 3px solid var(--sky-blue);
+            box-shadow: 0 4px 0 var(--sky-light);
+        }
+
+        .btn-sm {
+            font-size: 16px;
+            padding: 8px 18px;
+        }
+
+        /* ==========================================================================
+           6. BAGIAN 1: HALAMAN PEMBUKA (IDENTITAS)
+           ========================================================================== */
+        .hero-banner {
+            text-align: center;
+            background: linear-gradient(180deg, #E0F2FE 0%, #FFFFFF 100%);
+            border: 4px solid var(--sky-blue);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--tangerine);
+            color: var(--white);
+            font-weight: 800;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .id-item {
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .id-icon {
+            font-size: 28px;
+            background: var(--sky-light);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .name-input-box {
+            max-width: 480px;
+            margin: 24px auto;
+            background: var(--leaf-light);
+            border: 3px dashed var(--leaf-dark);
+            padding: 22px;
+            border-radius: var(--radius-lg);
+        }
+
+        .input-field {
+            width: 100%;
+            font-family: 'Nunito', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 3px solid var(--sky-blue);
+            outline: none;
+            text-align: center;
+            color: var(--text-dark);
+            margin-top: 10px;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--tangerine);
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.2);
+        }
+
+        /* ==========================================================================
+           7. BAGIAN 2: TUJUAN PEMBELAJARAN (MISI)
+           ========================================================================== */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .mission-card {
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            border: 3px solid;
+            transition: transform 0.25s ease;
+        }
+        .mission-card:hover { transform: translateY(-5px); }
+
+        .mission-1 { background: var(--sky-light); border-color: var(--sky-blue); }
+        .mission-2 { background: var(--leaf-light); border-color: var(--leaf-green); }
+        .mission-3 { background: var(--lavender-light); border-color: var(--lavender); }
+
+        .mission-tag {
+            display: inline-block;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 50px;
+            background: var(--white);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .spark-box {
+            background: linear-gradient(135deg, var(--tangerine-light), #FFF7ED);
+            border: 3px solid var(--tangerine);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-top: 24px;
+        }
+
+        /* ==========================================================================
+           8. BAGIAN 3: MATERI INTERAKTIF (SLIDE KARTU)
+           ========================================================================== */
+        .slide-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: var(--text-muted);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dot.active {
+            background: var(--tangerine);
+            color: var(--white);
+            transform: scale(1.15);
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .material-slide {
+            display: none;
+            animation: fadeSlideUp 0.35s ease;
+        }
+        .material-slide.active { display: block; }
+
+        .kw-blue { background: var(--sky-light); color: var(--sky-dark); padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+        .kw-orange { background: var(--tangerine-light); color: var(--tangerine-dark); padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+        .kw-green { background: var(--leaf-light); color: var(--leaf-dark); padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+
+        .did-you-know {
+            background: var(--lavender-light);
+            border-left: 6px solid var(--lavender-dark);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-top: 20px;
+        }
+
+        .interactive-demo-box {
+            background: #F8FAFC;
+            border: 3px solid #CBD5E1;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Animasi Jaring-Jaring & Konstruksi di Materi */
+        .net-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 54px);
+            grid-template-rows: repeat(3, 54px);
+            gap: 4px;
+            justify-content: center;
+            margin: 16px auto;
+        }
+        .net-face {
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--white);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+        }
+        .net-grid.folded .net-face {
+            transform: scale(0.85) rotate(12deg);
+            border-radius: 14px;
+        }
+
+        /* ==========================================================================
+           9. BAGIAN 4: EKSPLORASI (3 AKTIVITAS INTERAKTIF + CATATAN)
+           ========================================================================== */
+        .activity-box {
+            background: #FFFFFF;
+            border: 3px solid var(--sky-blue);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        /* Aktivitas A: Drag & Drop / Tap-to-Sort */
+        .drag-items-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            min-height: 70px;
+            padding: 14px;
+            background: #F1F5F9;
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+        }
+
+        .drag-chip {
+            background: var(--white);
+            border: 3px solid var(--tangerine);
+            color: var(--text-dark);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 4px 0 var(--tangerine-light);
+            transition: transform 0.15s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drag-chip.selected-chip {
+            background: var(--sun-yellow);
+            transform: scale(1.08);
+            border-color: var(--sun-dark);
+        }
+
+        .drop-zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .drop-zone {
+            min-height: 150px;
+            border: 3px dashed var(--sky-dark);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            background: var(--sky-light);
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .drop-zone.drag-over {
+            background: #BAE6FD;
+            transform: scale(1.02);
+        }
+
+        /* Aktivitas B: Simulasi Builder Kubus Satuan */
+        .builder-stage {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .slider-controls {
+            flex: 1;
+            min-width: 240px;
+            background: var(--sun-light);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--sun-yellow);
+        }
+
+        .slider-row {
+            margin-bottom: 14px;
+        }
+        .slider-row input[type=range] {
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            accent-color: var(--tangerine-dark);
+            cursor: pointer;
+        }
+
+        .canvas-preview {
+            background: #F8FAFC;
+            border: 3px solid #CBD5E1;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Aktivitas C: Teka-teki Penguraian Bangun Gabungan */
+        .decomp-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .feedback-banner {
+            margin-top: 14px;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            display: none;
+        }
+        .feedback-banner.success { display: block; background: var(--leaf-light); color: #065F46; border: 2px solid var(--leaf-dark); }
+        .feedback-banner.retry { display: block; background: var(--tangerine-light); color: #9A3412; border: 2px solid var(--tangerine); }
+
+        .notes-area {
+            width: 100%;
+            min-height: 110px;
+            border-radius: var(--radius-md);
+            border: 3px solid var(--leaf-green);
+            padding: 14px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            margin-top: 10px;
+            resize: vertical;
+        }
+
+        /* ==========================================================================
+           10. BAGIAN 5: ASESMEN / KUIS INTERAKTIF
+           ========================================================================== */
+        .progress-wrapper {
+            background: #E2E8F0;
+            height: 22px;
+            border-radius: 50px;
+            overflow: hidden;
+            margin: 16px 0;
+            border: 2px solid #CBD5E1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, var(--sky-blue), var(--leaf-green));
+            transition: width 0.4s ease;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: #F8FAFC;
+            border: 3px solid #CBD5E1;
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            background: var(--sky-light);
+            border-color: var(--sky-blue);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: var(--leaf-light) !important;
+            border-color: var(--leaf-dark) !important;
+            color: #064E3B;
+        }
+
+        .quiz-option.wrong {
+            background: #FEE2E2 !important;
+            border-color: #DC2626 !important;
+            color: #7F1D1D;
+        }
+
+        .match-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #F8FAFC;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .match-select {
+            font-family: 'Nunito', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--sky-blue);
+            background: var(--white);
+        }
+
+        /* ==========================================================================
+           11. BAGIAN 6: REFLEKSI & SERTIFIKAT CETAK
+           ========================================================================== */
+        .emoji-picker {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .emoji-btn {
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 14px 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            min-width: 110px;
+        }
+
+        .emoji-btn.selected {
+            background: var(--sun-light);
+            border-color: var(--sun-dark);
+            transform: scale(1.08);
+            box-shadow: 0 6px 15px rgba(202, 138, 4, 0.2);
+        }
+
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 42px;
+            cursor: pointer;
+            margin: 12px 0;
+        }
+        .star-item {
+            color: #CBD5E1;
+            transition: transform 0.2s, color 0.2s;
+        }
+        .star-item.active {
+            color: var(--sun-yellow);
+            text-shadow: 0 3px 0 var(--sun-dark);
+            transform: scale(1.15);
+        }
+
+        .summary-report {
+            background: linear-gradient(135deg, #FFFFFF, #F0F9FF);
+            border: 4px solid var(--sky-blue);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            margin-top: 24px;
+            display: none;
+        }
+
+        /* ==========================================================================
+           12. DASBOR GURU (REKAP REAL-TIME & EKSPOR EXCEL/PDF/WORD)
+           ========================================================================== */
+        .teacher-panel {
+            border-color: var(--lavender);
+            background: #FAF5FF;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--leaf-light);
+            color: #065F46;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 2px solid var(--leaf-green);
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: #16A34A;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 18px 0;
+            border-radius: var(--radius-md);
+            border: 2px solid #CBD5E1;
+            background: var(--white);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        th {
+            background: var(--lavender-light);
+            color: var(--lavender-dark);
+            font-family: 'Baloo 2', cursive;
+            font-size: 18px;
+        }
+
+        /* ==========================================================================
+           13. KANVAS KONFETI & PENGATURAN CETAK
+           ========================================================================== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Toast Notifikasi Pengganti alert() */
+        #toast-box {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1E293B;
+            color: var(--white);
+            padding: 14px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 10000;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            max-width: 90%;
+        }
+        #toast-box.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media print {
+            .navbar, .no-print, .mascot-box { display: none !important; }
+            body { background: white; padding: 0; }
+            .card { box-shadow: none; border: 2px solid #000; }
+            .summary-report { display: block !important; }
+        }
+
+        @media (max-width: 640px) {
+            .card { padding: 20px 16px; }
+            .mascot-box { flex-direction: column; text-align: center; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kanvas Efek Konfeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Kotak Pesan Notifikasi Ramah Pengguna -->
+    <div id="toast-box" role="alert"></div>
+
+    <!-- ======================================================================
+         MENU NAVIGASI UTAMA (SELALU TERLIHAT)
+         ====================================================================== -->
+    <nav class="navbar" aria-label="Navigasi Utama">
+        <div class="nav-container">
+            <div class="brand-badge">
+                <span>🧊</span>
+                <span>GeoKids 6</span>
+            </div>
+            <div class="nav-links" id="nav-menu">
+                <button class="nav-btn active" onclick="navigateTo('sec-home')" data-target="sec-home">🏠 Pembuka</button>
+                <button class="nav-btn" onclick="navigateTo('sec-goals')" data-target="sec-goals">🎯 Tujuan</button>
+                <button class="nav-btn" onclick="navigateTo('sec-material')" data-target="sec-material">📚 Materi</button>
+                <button class="nav-btn" onclick="navigateTo('sec-explore')" data-target="sec-explore">🔬 Eksplorasi</button>
+                <button class="nav-btn" onclick="navigateTo('sec-quiz')" data-target="sec-quiz">🏆 Asesmen</button>
+                <button class="nav-btn" onclick="navigateTo('sec-reflect')" data-target="sec-reflect">🌟 Refleksi</button>
+                <button class="nav-btn teacher-btn" onclick="navigateTo('sec-teacher')" data-target="sec-teacher">👩‍🏫 Dasbor Guru</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ==================================================================
+             BAGIAN 1: HALAMAN PEMBUKA (IDENTITAS)
+             ================================================================== -->
+        <section id="sec-home" class="section-view active">
+            <div class="card hero-banner">
+                <span class="hero-badge">✨ KURIKULUM MERDEKA • FASE C ✨</span>
+                
+                <!-- Maskot SVG Ramah Anak: Kiko Si Kubus Ceria -->
+                <div style="margin: 10px auto;">
+                    <svg width="120" height="120" viewBox="0 0 120 120" aria-label="Maskot Kiko Si Kubus">
+                        <!-- Badan Kubus 3D -->
+                        <polygon points="60,15 102,38 60,60 18,38" fill="#FACC15" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="18,38 60,60 60,105 18,82" fill="#38BDF8" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="102,38 60,60 60,105 102,82" fill="#4ADE80" stroke="#16A34A" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Mata Ceria -->
+                        <circle cx="35" cy="64" r="4.5" fill="#1E293B"/>
+                        <circle cx="50" cy="71" r="4.5" fill="#1E293B"/>
+                        <circle cx="36" cy="62.5" r="1.5" fill="#FFFFFF"/>
+                        <circle cx="51" cy="69.5" r="1.5" fill="#FFFFFF"/>
+                        <!-- Senyum -->
+                        <path d="M 37 76 Q 42 83 48 79" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Pipi Merona -->
+                        <circle cx="30" cy="71" r="3" fill="#FB923C" opacity="0.8"/>
+                        <circle cx="54" cy="78" r="3" fill="#FB923C" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <h1 style="color: var(--sky-dark);">Petualangan Konstruksi & Penguraian Kubus dan Balok</h1>
+                <p style="font-size: 19px; color: var(--text-muted); margin-top: 8px;">
+                    Ayo belajar menyusun dan membongkar bangun ruang dengan cara yang seru!
+                </p>
+
+                <!-- Kartu Identitas Pembelajaran -->
+                <div class="identity-grid">
+                    <div class="id-item">
+                        <div class="id-icon">📐</div>
+                        <div>
+                            <small style="color: var(--text-muted); font-weight: 700;">Mata Pelajaran</small>
+                            <div style="font-weight: 800;">MATEMATIKA</div>
+                        </div>
+                    </div>
+                    <div class="id-item">
+                        <div class="id-icon">🎓</div>
+                        <div>
+                            <small style="color: var(--text-muted); font-weight: 700;">Kelas / Fase</small>
+                            <div style="font-weight: 800;">6 SD / Fase C (2 × 35 Menit)</div>
+                        </div>
+                    </div>
+                    <div class="id-item">
+                        <div class="id-icon">👨‍🏫</div>
+                        <div>
+                            <small style="color: var(--text-muted); font-weight: 700;">Guru Pengampu</small>
+                            <div style="font-weight: 800;">AUZAR, S.Pd.</div>
+                        </div>
+                    </div>
+                    <div class="id-item">
+                        <div class="id-icon">🏫</div>
+                        <div>
+                            <small style="color: var(--text-muted); font-weight: 700;">Satuan Pendidikan</small>
+                            <div style="font-weight: 800;">SD Negeri 62 Pekanbaru</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Isian Nama Siswa -->
+                <div class="name-input-box">
+                    <label for="student-name-input" style="font-family: 'Baloo 2', cursive; font-size: 22px; color: #065F46;">
+                        ✏️ Siapa Nama Kamu, Sahabat Hebat?
+                    </label>
+                    <input type="text" id="student-name-input" class="input-field" placeholder="Ketik nama panggilanmu di sini..." maxlength="30">
+                    <div style="margin-top: 18px;">
+                        <button class="btn btn-orange" onclick="startLearning()">
+                            🚀 Ayo Mulai!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 2: TUJUAN PEMBELAJARAN (MISI BELAJAR)
+             ================================================================== -->
+        <section id="sec-goals" class="section-view">
+            <div class="mascot-box">
+                <div class="mascot-avatar">🤖</div>
+                <div class="mascot-speech">
+                    <span class="greet-name">Halo, Sobat!</span> Sebelum berpetualang, yuk lihat misi rahasia yang akan kita selesaikan hari ini!
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="color: var(--sky-dark); text-align: center;">🎯 Misi Belajar Hari Ini</h2>
+                <p style="text-align: center; background: var(--sky-light); padding: 14px; border-radius: 16px; font-weight: 700; margin-top: 12px; color: var(--sky-dark);">
+                    "Kamu akan bisa Mengonstruksi dan Mengurai bangun ruang Kubus, Balok, dan gabungannya."
+                </p>
+
+                <div class="mission-grid">
+                    <div class="mission-card mission-1">
+                        <span class="mission-tag" style="color: var(--sky-dark);">🏅 MISI 1</span>
+                        <h3>Mengenal Unsur</h3>
+                        <p>Mengidentifikasi sisi, rusuk, dan titik sudut pada kubus serta balok di sekitar kita.</p>
+                    </div>
+                    <div class="mission-card mission-2">
+                        <span class="mission-tag" style="color: var(--leaf-dark);">🧱 MISI 2</span>
+                        <h3>Mengonstruksi (Menyusun)</h3>
+                        <p>Merangkai kubus satuan dan jaring-jaring menjadi bangun kubus, balok, atau gabungan.</p>
+                    </div>
+                    <div class="mission-card mission-3">
+                        <span class="mission-tag" style="color: var(--lavender-dark);">✂️ MISI 3</span>
+                        <h3>Mengurai (Membongkar)</h3>
+                        <p>Memecah bangun ruang gabungan menjadi bagian kubus dan balok yang lebih sederhana.</p>
+                    </div>
+                </div>
+
+                <div class="spark-box">
+                    <h3 style="color: var(--tangerine-dark);">💡 Pertanyaan Pemantik:</h3>
+                    <p style="margin-top: 8px; font-weight: 700;">
+                        "Pernahkah kamu membongkar kotak pasta gigi atau kardus susu menjadi lembaran karton datar? Bentuk bangun datar apa saja yang muncul saat kotak itu dibuka?"
+                    </p>
+                    <p style="margin-top: 8px; font-size: 16px; color: var(--text-muted);">
+                        *(Diskusikan sejenak bersama teman sebangkumu dengan semangat gotong royong!)*
+                    </p>
+                </div>
+
+                <div style="text-align: right; margin-top: 24px;">
+                    <button class="btn btn-primary" onclick="navigateTo('sec-material')">Lanjut ke Materi ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 3: MATERI INTERAKTIF (4 SLIDE KARTU)
+             ================================================================== -->
+        <section id="sec-material" class="section-view">
+            <div class="mascot-box">
+                <div class="mascot-avatar">🧊</div>
+                <div class="mascot-speech">
+                    <span class="greet-name">Ayo fokus!</span> Baca tiap kartu materi pelan-pelan ya. Klik tombol-tombol interaktif di dalamnya!
+                </div>
+            </div>
+
+            <div class="card">
+                <!-- Indikator Slide -->
+                <div class="slide-indicator" id="slide-dots">
+                    <div class="dot active" onclick="goToSlide(0)">1</div>
+                    <div class="dot" onclick="goToSlide(1)">2</div>
+                    <div class="dot" onclick="goToSlide(2)">3</div>
+                    <div class="dot" onclick="goToSlide(3)">4</div>
+                </div>
+
+                <!-- SLIDE 1: MENGENAL KUBUS & BALOK -->
+                <div class="material-slide active" id="slide-0">
+                    <h2 style="color: var(--sky-dark);">1. Apa Bedanya Kubus dan Balok?</h2>
+                    <p style="margin-top: 10px;">
+                        Di rumah atau sekolah, kita sering melihat benda berbentuk ruang. Mari kenali dua sahabat utama kita:
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+                        <div style="background: var(--sky-light); padding: 18px; border-radius: 18px; border: 2px solid var(--sky-blue);">
+                            <div style="font-size: 46px; text-align: center;">🎲</div>
+                            <h3 style="text-align: center; color: var(--sky-dark);">KUBUS</h3>
+                            <p>Semua sisinya berbentuk <span class="kw-blue">persegi yang sama besar</span>. Contohnya: dadu permainan, rubik, dan kotak kado persegi.</p>
+                        </div>
+                        <div style="background: var(--tangerine-light); padding: 18px; border-radius: 18px; border: 2px solid var(--tangerine);">
+                            <div style="font-size: 46px; text-align: center;">📦</div>
+                            <h3 style="text-align: center; color: var(--tangerine-dark);">BALOK</h3>
+                            <p>Memiliki sisi berbentuk <span class="kw-orange">persegi panjang</span> (bisa sepasang persegi). Contohnya: kotak sepatu, penghapus, dan lemari.</p>
+                        </div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <strong>💡 Tahukah Kamu?</strong><br>
+                        Baik kubus maupun balok sama-sama memiliki <strong>6 sisi</strong>, <strong>12 rusuk</strong>, dan <strong>8 titik sudut</strong>!
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: KONSTRUKSI DARI KUBUS SATUAN -->
+                <div class="material-slide" id="slide-1">
+                    <h2 style="color: var(--leaf-dark);">2. Konstruksi dengan Kubus Satuan</h2>
+                    <p style="margin-top: 10px;">
+                        <span class="kw-green">Konstruksi</span> artinya <strong>menyusun atau membangun</strong>. Kita bisa menyusun kubus-kubus kecil (kubus satuan) seperti mainan balok susun untuk membentuk kubus besar atau balok!
+                    </p>
+
+                    <div class="interactive-demo-box">
+                        <p style="font-weight: 800; margin-bottom: 10px;">👆 Klik tombol di bawah untuk melihat proses konstruksi lapisan kubus!</p>
+                        <div id="layer-visual" style="font-size: 32px; letter-spacing: 4px; min-height: 90px; display: flex; flex-direction: column; justify-content: center;">
+                            <div>🟦🟦🟦</div>
+                        </div>
+                        <p id="layer-caption" style="font-weight: 700; color: var(--sky-dark); margin: 10px 0;">1 Lapis = 3 kubus satuan</p>
+                        <button class="btn btn-success btn-sm" onclick="toggleLayers()">🧱 Tambah / Ubah Lapisan</button>
+                    </div>
+
+                    <div class="did-you-know">
+                        <strong>💡 Tahukah Kamu?</strong><br>
+                        Untuk menyusun sebuah <strong>kubus besar</strong> dengan panjang rusuk 2 satuan, kamu membutuhkan 2 × 2 × 2 = <strong>8 kubus satuan</strong>!
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: KONSTRUKSI & PENGURAIAN JARING-JARING -->
+                <div class="material-slide" id="slide-2">
+                    <h2 style="color: var(--tangerine-dark);">3. Jaring-Jaring: Membuka & Melipat</h2>
+                    <p style="margin-top: 10px;">
+                        Jika rusuk-rusuk kubus atau balok dipotong lalu direbahkan, terbentuklah <span class="kw-orange">jaring-jaring</span>. Sebaliknya, jika jaring-jaring dilipat, ia terkonstruksi kembali menjadi bangun ruang!
+                    </p>
+
+                    <div class="interactive-demo-box">
+                        <p style="font-weight: 800;">✨ Klik tombol untuk melipat atau membuka jaring-jaring kubus!</p>
+                        <div class="net-grid" id="kubus-net">
+                            <div></div><div class="net-face" style="background:#FACC15; color:#713F12;">Atas</div><div></div><div></div>
+                            <div class="net-face" style="background:#38BDF8;">Kiri</div>
+                            <div class="net-face" style="background:#0284C7;">Alas</div>
+                            <div class="net-face" style="background:#38BDF8;">Kanan</div>
+                            <div class="net-face" style="background:#FB923C;">Tutup</div>
+                            <div></div><div class="net-face" style="background:#4ADE80; color:#064E3B;">Depan</div><div></div><div></div>
+                        </div>
+                        <button class="btn btn-warning btn-sm" onclick="toggleNetFold()">🔄 Lipat / Buka Jaring-Jaring</button>
+                    </div>
+
+                    <div class="did-you-know">
+                        <strong>💡 Tahukah Kamu?</strong><br>
+                        Sebuah kubus ternyata memiliki <strong>11 pola jaring-jaring</strong> yang berbeda bentuk, namun semuanya terdiri dari tepat 6 persegi!
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: PENGURAIAN BANGUN GABUNGAN -->
+                <div class="material-slide" id="slide-3">
+                    <h2 style="color: var(--lavender-dark);">4. Mengurai Bangun Ruang Gabungan</h2>
+                    <p style="margin-top: 10px;">
+                        Benda seperti kursi, tangga, atau rumah mainan adalah <span class="kw-blue">bangun ruang gabungan</span>. Agar mudah dihitung atau dipahami, kita melakukan <span class="kw-green">penguraian</span> (memotong secara khayal) menjadi beberapa kubus atau balok.
+                    </p>
+
+                    <div class="interactive-demo-box">
+                        <p style="font-weight: 800; margin-bottom: 10px;">✂️ Klik "Urai Bangun L" untuk memisahkannya menjadi 2 Balok!</p>
+                        <svg id="svg-decomp-demo" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Bagian Atas (Balok Tegak) -->
+                            <g id="part-top" style="transition: transform 0.5s ease;">
+                                <rect x="50" y="20" width="45" height="55" rx="6" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+                                <text x="72" y="52" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Balok A</text>
+                            </g>
+                            <!-- Bagian Bawah (Balok Mendatar) -->
+                            <g id="part-bottom" style="transition: transform 0.5s ease;">
+                                <rect x="50" y="75" width="130" height="45" rx="6" fill="#FB923C" stroke="#EA580C" stroke-width="3"/>
+                                <text x="115" y="102" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Balok B</text>
+                            </g>
+                        </svg>
+                        <div>
+                            <button class="btn btn-purple btn-sm" onclick="toggleDecompDemo()">✂️ Urai / Gabungkan Kembali</button>
+                        </div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <strong>💡 Tahukah Kamu?</strong><br>
+                        Satu bangun gabungan bisa diurai dengan <strong>lebih dari satu cara</strong> (dipotong mendatar atau dipotong tegak), dan jumlah kubus satuannya tetap sama!
+                    </div>
+                </div>
+
+                <!-- Navigasi Slide Materi -->
+                <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+                    <button class="btn btn-outline" id="btn-prev-slide" onclick="changeSlide(-1)" disabled>⬅️ Kembali</button>
+                    <button class="btn btn-primary" id="btn-next-slide" onclick="changeSlide(1)">Lanjut ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 4: EKSPLORASI (3 AKTIVITAS INTERAKTIF + CATATAN)
+             ================================================================== -->
+        <section id="sec-explore" class="section-view">
+            <div class="mascot-box">
+                <div class="mascot-avatar">🔬</div>
+                <div class="mascot-speech">
+                    <span class="greet-name">Waktunya bereksperimen!</span> Coba ketiga laboratorium mini di bawah ini dan catat penemuanmu ya!
+                </div>
+            </div>
+
+            <!-- AKTIVITAS A: SERET & LEPAS (DRAG & DROP / KLIK PINDahkan) -->
+            <div class="activity-box">
+                <h3 style="color: var(--sky-dark);">🅰️ Aktivitas 1: Kelompokkan Benda & Ciri</h3>
+                <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 12px;">
+                    Seret kartu ke kotak yang tepat! *(Di HP/Tablet: ketuk kartu hingga kuning, lalu ketuk kotak tujuannya).*
+                </p>
+
+                <div class="drag-items-pool" id="items-pool">
+                    <div class="drag-chip" draggable="true" data-cat="kubus" id="chip-1" onclick="selectChip(this)">🎲 Dadu Permainan</div>
+                    <div class="drag-chip" draggable="true" data-cat="balok" id="chip-2" onclick="selectChip(this)">👟 Kotak Sepatu</div>
+                    <div class="drag-chip" draggable="true" data-cat="kubus" id="chip-3" onclick="selectChip(this)">🧊 Rubik 3×3</div>
+                    <div class="drag-chip" draggable="true" data-cat="balok" id="chip-4" onclick="selectChip(this)">🧱 Batu Bata</div>
+                </div>
+
+                <div class="drop-zones-grid">
+                    <div class="drop-zone" data-accept="kubus" onclick="dropToZone(this)">
+                        <h4 style="color: var(--sky-dark); margin-bottom: 8px;">🟦 Kotak KUBUS</h4>
+                        <small>(Semua sisi persegi sama besar)</small>
+                        <div class="zone-content" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;"></div>
+                    </div>
+                    <div class="drop-zone" style="background: var(--tangerine-light); border-color: var(--tangerine-dark);" data-accept="balok" onclick="dropToZone(this)">
+                        <h4 style="color: var(--tangerine-dark); margin-bottom: 8px;">🟧 Kotak BALOK</h4>
+                        <small>(Memiliki sisi persegi panjang)</small>
+                        <div class="zone-content" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;"></div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="resetDragDrop()">🔄 Ulangi Aktivitas 1</button>
+                </div>
+                <div id="fb-act1" class="feedback-banner"></div>
+            </div>
+
+            <!-- AKTIVITAS B: SIMULASI KONSTRUKSI BALOK & KUBUS -->
+            <div class="activity-box" style="border-color: var(--tangerine);">
+                <h3 style="color: var(--tangerine-dark);">🅱️ Aktivitas 2: Bengkel Konstruksi Kubus Satuan</h3>
+                <p style="font-size: 16px; color: var(--text-muted);">
+                    Geser pengatur Panjang, Lebar, dan Tinggi untuk merakit bangun ruangmu sendiri!
+                </p>
+
+                <div class="builder-stage">
+                    <div class="slider-controls">
+                        <div class="slider-row">
+                            <label><strong>Panjang (P): <span id="val-p">2</span> satuan</strong></label>
+                            <input type="range" id="range-p" min="1" max="4" value="2" oninput="updateBuilder()">
+                        </div>
+                        <div class="slider-row">
+                            <label><strong>Lebar (L): <span id="val-l">2</span> satuan</strong></label>
+                            <input type="range" id="range-l" min="1" max="4" value="2" oninput="updateBuilder()">
+                        </div>
+                        <div class="slider-row">
+                            <label><strong>Tinggi (T): <span id="val-t">2</span> satuan</strong></label>
+                            <input type="range" id="range-t" min="1" max="4" value="2" oninput="updateBuilder()">
+                        </div>
+                        <div id="builder-result-badge" style="background: var(--white); padding: 10px; border-radius: 12px; font-weight: 800; text-align: center; color: var(--sky-dark);">
+                            Bentuk: KUBUS (8 kubus satuan)
+                        </div>
+                    </div>
+
+                    <div class="canvas-preview">
+                        <canvas id="builder-canvas" width="260" height="220"></canvas>
+                        <small style="color: var(--text-muted); font-weight: 700;">Tampilan 3D Isometrik</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITAS C: TEKA-TEKI PENGURAIAN BANGUN GABUNGAN -->
+            <div class="activity-box" style="border-color: var(--lavender);">
+                <h3 style="color: var(--lavender-dark);">🅲 Aktivitas 3: Teka-Teki Detektif Penguraian</h3>
+                <p>
+                    Perhatikan bangun gabungan huruf <strong>T terbalik</strong> di bawah ini! Jika bangun ini disusun dari kubus-kubus satuan yang sama besar, berapa jumlah seluruh kubus satuan penyusunnya?
+                </p>
+                <div style="text-align: center; margin: 14px 0;">
+                    <svg width="220" height="120" viewBox="0 0 220 120">
+                        <!-- 1 kubus di atas tengah -->
+                        <rect x="90" y="15" width="40" height="40" fill="#C084FC" stroke="#6B21A8" stroke-width="3" rx="4"/>
+                        <!-- 3 kubus di baris bawah -->
+                        <rect x="50" y="55" width="40" height="40" fill="#38BDF8" stroke="#075985" stroke-width="3" rx="4"/>
+                        <rect x="90" y="55" width="40" height="40" fill="#38BDF8" stroke="#075985" stroke-width="3" rx="4"/>
+                        <rect x="130" y="55" width="40" height="40" fill="#38BDF8" stroke="#075985" stroke-width="3" rx="4"/>
+                    </svg>
+                </div>
+                <div class="decomp-options">
+                    <button class="btn btn-outline btn-sm" onclick="checkPuzzle(3)">3 Kubus Satuan</button>
+                    <button class="btn btn-outline btn-sm" onclick="checkPuzzle(4)">4 Kubus Satuan</button>
+                    <button class="btn btn-outline btn-sm" onclick="checkPuzzle(5)">5 Kubus Satuan</button>
+                </div>
+                <div id="fb-act3" class="feedback-banner"></div>
+            </div>
+
+            <!-- CATATAN PENEMUANKU -->
+            <div class="card" style="background: var(--leaf-light); border-color: var(--leaf-dark);">
+                <h3 style="color: #065F46;">📓 Catatan Penemuanku</h3>
+                <p style="font-size: 16px;">Tuliskan hal baru yang kamu temukan setelah mencoba simulasi kubus dan balok di atas!</p>
+                <textarea id="student-notes" class="notes-area" placeholder="Contoh: Aku menemukan bahwa jika panjang, lebar, dan tinggi sama, maka bangun yang terbentuk adalah kubus..."></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn btn-success btn-sm" onclick="saveNotes()">💾 Simpan Catatan</button>
+                    <button class="btn btn-primary" onclick="navigateTo('sec-quiz')">Lanjut ke Asesmen ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 5: ASESMEN (8 SOAL BERVARIASI + PROGRESS BAR)
+             ================================================================== -->
+        <section id="sec-quiz" class="section-view">
+            <div class="mascot-box">
+                <div class="mascot-avatar">🏆</div>
+                <div class="mascot-speech">
+                    <span class="greet-name">Kamu pasti bisa!</span> Kerjakan 8 tantangan berikut dengan teliti ya. Bernalar kritis dan jujur!
+                </div>
+            </div>
+
+            <div class="card" id="quiz-container">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span id="quiz-counter" style="font-weight: 800; color: var(--sky-dark);">Soal 1 dari 8</span>
+                    <span id="quiz-type-badge" style="background: var(--sun-light); color: #854D0E; padding: 4px 12px; border-radius: 50px; font-weight: 800; font-size: 14px;">Pilihan Ganda</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-wrapper">
+                    <div class="progress-fill" id="quiz-progress"></div>
+                </div>
+
+                <!-- Area Pertanyaan -->
+                <div id="quiz-question-area" style="margin-top: 16px;"></div>
+
+                <!-- Umpan Balik Jawaban -->
+                <div id="quiz-feedback" class="feedback-banner" style="margin-top: 16px;"></div>
+
+                <div style="text-align: right; margin-top: 20px;">
+                    <button class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()" style="display: none;">Soal Berikutnya ➡️</button>
+                </div>
+            </div>
+
+            <!-- Kartu Hasil Akhir Asesmen -->
+            <div class="card" id="quiz-result-card" style="display: none; text-align: center; background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 100%); border-color: var(--sun-yellow);">
+                <h2 style="color: var(--tangerine-dark);">🎉 Hore! Asesmen Selesai!</h2>
+                <div id="result-stars" style="font-size: 54px; margin: 12px 0;">⭐⭐⭐</div>
+                <div style="font-family: 'Baloo 2', cursive; font-size: 48px; font-weight: 800; color: var(--sky-dark);" id="result-score-text">100</div>
+                <p id="result-message" style="font-size: 20px; font-weight: 700; max-width: 540px; margin: 12px auto;"></p>
+
+                <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 24px;">
+                    <button class="btn btn-outline" onclick="restartQuiz()">🔄 Ulangi Asesmen</button>
+                    <button class="btn btn-success" onclick="navigateTo('sec-reflect')">Lanjut ke Refleksi ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 6: REFLEKSI & CETAK HASIL BELAJAR
+             ================================================================== -->
+        <section id="sec-reflect" class="section-view">
+            <div class="mascot-box">
+                <div class="mascot-avatar">🌟</div>
+                <div class="mascot-speech">
+                    <span class="greet-name">Terima kasih sudah berjuang!</span> Ceritakan perasaanmu setelah belajar hari ini ya!
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="color: var(--lavender-dark); text-align: center;">🌈 Refleksi Belajar Hari Ini</h2>
+
+                <!-- 1. Emoji Perasaan -->
+                <div style="margin-top: 20px; text-align: center;">
+                    <p style="font-weight: 800;">1. Bagaimana perasaanmu belajar hari ini?</p>
+                    <div class="emoji-picker" id="feeling-picker">
+                        <div class="emoji-btn" onclick="selectFeeling(this, '😄 Sangat Senang')">
+                            <div style="font-size: 38px;">😄</div>
+                            <strong>Sangat Senang</strong>
+                        </div>
+                        <div class="emoji-btn" onclick="selectFeeling(this, '🙂 Cukup Paham')">
+                            <div style="font-size: 38px;">🙂</div>
+                            <strong>Cukup Paham</strong>
+                        </div>
+                        <div class="emoji-btn" onclick="selectFeeling(this, '🤔 Masih Penasaran')">
+                            <div style="font-size: 38px;">🤔</div>
+                            <strong>Penasaran</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Skala Bintang Pemahaman -->
+                <div style="margin-top: 20px; text-align: center;">
+                    <p style="font-weight: 800;">2. Seberapa paham kamu dengan materi hari ini? (Klik Bintang)</p>
+                    <div class="star-rating" id="understanding-stars">
+                        <span class="star-item" onclick="setStarRating(1)">★</span>
+                        <span class="star-item" onclick="setStarRating(2)">★</span>
+                        <span class="star-item" onclick="setStarRating(3)">★</span>
+                        <span class="star-item" onclick="setStarRating(4)">★</span>
+                        <span class="star-item" onclick="setStarRating(5)">★</span>
+                    </div>
+                    <small id="star-label" style="font-weight: 700; color: var(--tangerine-dark);">Pilih 1 sampai 5 bintang</small>
+                </div>
+
+                <!-- 3. Tiga Pertanyaan Reflektif -->
+                <div style="margin-top: 24px; display: grid; gap: 16px;">
+                    <div>
+                        <label style="font-weight: 800;">3. Apa hal paling menarik yang kamu pelajari hari ini?</label>
+                        <input type="text" id="ref-q1" class="input-field" style="text-align: left; border-radius: 14px; font-size: 17px;" placeholder="Tulis jawaban singkatmu...">
+                    </div>
+                    <div>
+                        <label style="font-weight: 800;">4. Bagian mana yang masih terasa sulit?</label>
+                        <input type="text" id="ref-q2" class="input-field" style="text-align: left; border-radius: 14px; font-size: 17px;" placeholder="Tulis bagian yang ingin diulang...">
+                    </div>
+                    <div>
+                        <label style="font-weight: 800;">5. Apa yang ingin kamu pelajari selanjutnya?</label>
+                        <input type="text" id="ref-q3" class="input-field" style="text-align: left; border-radius: 14px; font-size: 17px;" placeholder="Contoh: Menghitung volume air di akuarium balok...">
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 28px;">
+                    <button class="btn btn-orange" onclick="generateSummaryReport()">
+                        🏅 Simpan & Cetak Hasil Belajarku
+                    </button>
+                </div>
+
+                <!-- Ringkasan Sertifikat Hasil Belajar -->
+                <div class="summary-report" id="summary-report-box">
+                    <div style="text-align: center; border-bottom: 3px dashed var(--sky-blue); padding-bottom: 14px; margin-bottom: 16px;">
+                        <h2 style="color: var(--sky-dark);">📜 LAPORAN HASIL BELAJAR SISWA</h2>
+                        <p style="font-weight: 700; color: var(--text-muted);">SD Negeri 62 Pekanbaru • Kelas 6 (Fase C)</p>
+                    </div>
+                    <div id="summary-details" style="font-size: 18px; line-height: 1.8;"></div>
+                    <div class="no-print" style="text-align: center; margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+                        <button class="btn btn-purple btn-sm" onclick="navigateTo('sec-teacher')">📊 Lihat di Dasbor Guru</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN KHUSUS: DASBOR GURU (REAL-TIME REKAP & UNDUH EXCEL/PDF/WORD)
+             ================================================================== -->
+        <section id="sec-teacher" class="section-view">
+            <div class="card teacher-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h2 style="color: var(--lavender-dark);">👩‍🏫 Dasbor Rekap Nilai Guru</h2>
+                        <p style="font-size: 16px; color: var(--text-muted);">Guru: <strong>AUZAR, S.Pd.</strong> | SD Negeri 62 Pekanbaru</p>
+                    </div>
+                    <div class="sync-badge">
+                        <span class="pulse-dot"></span>
+                        <span id="cloud-status-text">Sinkronisasi Real-Time Aktif</span>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tautan Cloud (Opsional untuk Sinkronisasi Lintas Perangkat) -->
+                <div style="background: var(--white); padding: 14px 18px; border-radius: 16px; border: 2px solid var(--lavender); margin-top: 16px;">
+                    <details>
+                        <summary style="font-weight: 800; color: var(--lavender-dark); cursor: pointer;">
+                            ☁️ Pengaturan Sinkronisasi Cloud Database (Lintas Perangkat)
+                        </summary>
+                        <p style="font-size: 15px; margin-top: 8px; color: var(--text-muted);">
+                            Secara otomatis data tersimpan di memori perangkat & menyinkronkan antar tab secara real-time. Untuk menghubungkan banyak HP/Laptop siswa ke satu database cloud (seperti Firebase Realtime Database / Google Apps Script), tempel URL Endpoint JSON di bawah ini:
+                        </p>
+                        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+                            <input type="url" id="cloud-endpoint-input" class="input-field" style="font-size: 15px; padding: 10px 14px; text-align: left; border-radius: 12px; flex: 1; margin-top: 0;" placeholder="https://contoh-database-anda.firebaseio.com/rekap.json">
+                            <button class="btn btn-purple btn-sm" onclick="saveCloudEndpoint()">Hubungkan Cloud</button>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Tombol Ekspor Laporan Lengkap (Excel, PDF, Word) -->
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+                    <button class="btn btn-success btn-sm" onclick="exportToExcel()">📗 Unduh Excel (.xls)</button>
+                    <button class="btn btn-orange btn-sm" onclick="exportToPDF()">📕 Unduh / Cetak PDF</button>
+                    <button class="btn btn-primary btn-sm" onclick="exportToWord()">📘 Unduh Word (.doc)</button>
+                    <button class="btn btn-outline btn-sm" onclick="syncFromCloud(true)">🔄 Segarkan Data</button>
+                </div>
+
+                <!-- Tabel Rekap Nilai Real-Time -->
+                <div class="table-responsive">
+                    <table id="teacher-recap-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Siswa</th>
+                                <th>Skor</th>
+                                <th>Predikat</th>
+                                <th>Perasaan</th>
+                                <th>Pemahaman</th>
+                                <th>Catatan / Refleksi</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recap-tbody">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         LOGIKA JAVASCRIPT INTERAKTIF & MANAJEMEN DATA
+         ====================================================================== -->
+    <script>
+        /* ------------------------------------------------------------------
+           1. STATE APLIKASI & PENYIMPANAN DATA
+           ------------------------------------------------------------------ */
+        const appState = {
+            studentName: '',
+            currentSlide: 0,
+            totalSlides: 4,
+            layerStep: 1,
+            isNetFolded: false,
+            isDecompSplit: false,
+            selectedChipId: null,
+            notes: '',
+            quizScore: 0,
+            quizCompleted: false,
+            feeling: 'Belum dipilih',
+            starUnderstanding: 0,
+            refQ1: '',
+            refQ2: '',
+            refQ3: '',
+            cloudUrl: ''
+        };
+
+        // Penyimpanan rekaman siswa (Memori + LocalStorage cadangan + BroadcastChannel lintas tab)
+        const STORAGE_KEY = 'geokids6_rekap_sdn62_pekanbaru';
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('geokids6_realtime') : null;
+
+        let studentRecords = [];
+
+        function loadInitialRecords() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    studentRecords = JSON.parse(saved);
+                } else {
+                    // Data contoh awal agar dasbor guru langsung terlihat informatif
+                    studentRecords = [
+                        {
+                            name: 'Rani (Contoh)',
+                            score: 100,
+                            feeling: '😄 Sangat Senang',
+                            stars: 5,
+                            reflection: 'Menyusun kubus satuan dan melipat jaring-jaring sangat seru!',
+                            timestamp: 'Hari ini, 08:15'
+                        }
+                    ];
+                }
+            } catch (e) {
+                console.warn('Menggunakan memori sesi sementara:', e);
+            }
+            renderTeacherTable();
+        }
+
+        if (syncChannel) {
+            syncChannel.onmessage = (event) => {
+                if (event.data && event.data.type === 'SYNC_RECORDS') {
+                    studentRecords = event.data.records;
+                    renderTeacherTable();
+                }
+            };
+        }
+
+        /* ------------------------------------------------------------------
+           2. NAVIGASI HALAMAN & NOTIFIKASI TOAST
+           ------------------------------------------------------------------ */
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        function navigateTo(sectionId) {
+            // Sembunyikan semua bagian
+            document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+            // Tampilkan target
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+
+            // Perbarui status aktif tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-target') === sectionId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'sec-explore') {
+                updateBuilder();
+            }
+            if (sectionId === 'sec-teacher') {
+                syncFromCloud(false);
+                renderTeacherTable();
+            }
+        }
+
+        function startLearning() {
+            const input = document.getElementById('student-name-input').value.trim();
+            if (!input) {
+                showToast('✏️ Yuk, ketik nama panggilanmu dulu sebelum mulai!');
+                document.getElementById('student-name-input').focus();
+                return;
+            }
+            appState.studentName = input;
+            updateGreetingTexts();
+            triggerConfetti(40);
+            showToast(`🎉 Halo, ${appState.studentName}! Selamat berpetualang!`);
+            navigateTo('sec-goals');
+        }
+
+        function updateGreetingTexts() {
+            const name = appState.studentName || 'Sobat';
+            document.querySelectorAll('.greet-name').forEach(el => {
+                el.textContent = `Halo, ${name}!`;
+            });
+        }
+
+        /* ------------------------------------------------------------------
+           3. LOGIKA BAGIAN MATERI (SLIDE & ELEMEN INTERAKTIF)
+           ------------------------------------------------------------------ */
+        function goToSlide(index) {
+            appState.currentSlide = index;
+            document.querySelectorAll('.material-slide').forEach((s, idx) => {
+                s.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.dot').forEach((d, idx) => {
+                d.classList.toggle('active', idx === index);
+            });
+
+            document.getElementById('btn-prev-slide').disabled = (index === 0);
+            const nextBtn = document.getElementById('btn-next-slide');
+            if (index === appState.totalSlides - 1) {
+                nextBtn.textContent = 'Ke Eksplorasi 🔬';
+                nextBtn.onclick = () => navigateTo('sec-explore');
+            } else {
+                nextBtn.textContent = 'Lanjut ➡️';
+                nextBtn.onclick = () => changeSlide(1);
+            }
+        }
+
+        function changeSlide(step) {
+            const nextIdx = appState.currentSlide + step;
+            if (nextIdx >= 0 && nextIdx < appState.totalSlides) {
+                goToSlide(nextIdx);
+            }
+        }
+
+        // Interaktif Slide 2: Tambah Lapisan Kubus Satuan
+        function toggleLayers() {
+            appState.layerStep = (appState.layerStep % 3) + 1;
+            const visual = document.getElementById('layer-visual');
+            const caption = document.getElementById('layer-caption');
+            let html = '';
+            for (let i = 0; i < appState.layerStep; i++) {
+                html += '<div>🟦🟦🟦</div>';
+            }
+            visual.innerHTML = html;
+            caption.textContent = `${appState.layerStep} Lapis = ${appState.layerStep * 3} kubus satuan tersusun!`;
+        }
+
+        // Interaktif Slide 3: Lipat Jaring-Jaring
+        function toggleNetFold() {
+            appState.isNetFolded = !appState.isNetFolded;
+            const grid = document.getElementById('kubus-net');
+            grid.classList.toggle('folded', appState.isNetFolded);
+            showToast(appState.isNetFolded ? '📦 Jaring-jaring terlipat menjadi Kubus!' : '📄 Kubus diurai menjadi Jaring-Jaring datar!');
+        }
+
+        // Interaktif Slide 4: Penguraian Bangun L
+        function toggleDecompDemo() {
+            appState.isDecompSplit = !appState.isDecompSplit;
+            const topPart = document.getElementById('part-top');
+            const bottomPart = document.getElementById('part-bottom');
+            if (appState.isDecompSplit) {
+                topPart.style.transform = 'translateY(-10px)';
+                bottomPart.style.transform = 'translateY(10px)';
+            } else {
+                topPart.style.transform = 'translateY(0)';
+                bottomPart.style.transform = 'translateY(0)';
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           4. LOGIKA BAGIAN EKSPLORASI
+           ------------------------------------------------------------------ */
+        // Aktivitas 1: Drag & Drop + Dukungan Sentuh (Tap-to-Move)
+        document.querySelectorAll('.drag-chip').forEach(chip => {
+            chip.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', chip.id);
+            });
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+            });
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('drag-over');
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const chipId = e.dataTransfer.getData('text/plain');
+                const chip = document.getElementById(chipId);
+                if (chip) processChipPlacement(chip, zone);
+            });
+        });
+
+        function selectChip(chip) {
+            document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected-chip'));
+            appState.selectedChipId = chip.id;
+            chip.classList.add('selected-chip');
+            showToast('👆 Sekarang ketuk Kotak KUBUS atau Kotak BALOK!');
+        }
+
+        function dropToZone(zone) {
+            if (!appState.selectedChipId) return;
+            const chip = document.getElementById(appState.selectedChipId);
+            if (chip) {
+                processChipPlacement(chip, zone);
+                chip.classList.remove('selected-chip');
+                appState.selectedChipId = null;
+            }
+        }
+
+        function processChipPlacement(chip, zone) {
+            const expectedCat = zone.getAttribute('data-accept');
+            const actualCat = chip.getAttribute('data-cat');
+            const fb = document.getElementById('fb-act1');
+
+            if (expectedCat === actualCat) {
+                zone.querySelector('.zone-content').appendChild(chip);
+                chip.style.borderColor = '#16A34A';
+                chip.style.background = '#DCFCE7';
+                fb.className = 'feedback-banner success';
+                fb.textContent = `🌟 Hebat, ${appState.studentName || 'Sobat'}! ${chip.textContent} memang berbentuk ${expectedCat.toUpperCase()}!`;
+                if (document.getElementById('items-pool').children.length === 0) {
+                    fb.textContent = '🎉 Luar biasa! Semua benda berhasil kamu kelompokkan dengan tepat!';
+                    triggerConfetti(50);
+                }
+            } else {
+                fb.className = 'feedback-banner retry';
+                fb.textContent = `💡 Hampir benar! Perhatikan bentuk sisi ${chip.textContent}, apakah semua sisinya persegi atau ada yang persegi panjang? Coba lagi ya!`;
+            }
+        }
+
+        function resetDragDrop() {
+            const pool = document.getElementById('items-pool');
+            ['chip-1', 'chip-2', 'chip-3', 'chip-4'].forEach(id => {
+                const chip = document.getElementById(id);
+                chip.style.borderColor = 'var(--tangerine)';
+                chip.style.background = 'var(--white)';
+                pool.appendChild(chip);
+            });
+            document.getElementById('fb-act1').style.display = 'none';
+        }
+
+        // Aktivitas 2: Kanvas Simulasi 3D Isometrik Kubus Satuan
+        function updateBuilder() {
+            const p = parseInt(document.getElementById('range-p').value);
+            const l = parseInt(document.getElementById('range-l').value);
+            const t = parseInt(document.getElementById('range-t').value);
+
+            document.getElementById('val-p').textContent = p;
+            document.getElementById('val-l').textContent = l;
+            document.getElementById('val-t').textContent = t;
+
+            const total = p * l * t;
+            const shapeName = (p === l && l === t) ? 'KUBUS' : 'BALOK';
+            document.getElementById('builder-result-badge').textContent = `Bentuk: ${shapeName} (${total} kubus satuan)`;
+
+            drawIsometricBlocks(p, l, t);
+        }
+
+        function drawIsometricBlocks(p, l, t) {
+            const canvas = document.getElementById('builder-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const size = 22;
+            const originX = canvas.width / 2;
+            const originY = 145;
+
+            function drawUnitCube(x, y, z) {
+                const isoX = originX + (x - y) * size * 0.86;
+                const isoY = originY + (x + y) * size * 0.5 - z * size;
+
+                // Sisi Atas (Kuning Cerah)
+                ctx.beginPath();
+                ctx.moveTo(isoX, isoY - size);
+                ctx.lineTo(isoX + size * 0.86, isoY - size * 0.5);
+                ctx.lineTo(isoX, isoY);
+                ctx.lineTo(isoX - size * 0.86, isoY - size * 0.5);
+                ctx.closePath();
+                ctx.fillStyle = '#FACC15';
+                ctx.fill();
+                ctx.strokeStyle = '#1E293B';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Sisi Kiri (Biru Langit)
+                ctx.beginPath();
+                ctx.moveTo(isoX - size * 0.86, isoY - size * 0.5);
+                ctx.lineTo(isoX, isoY);
+                ctx.lineTo(isoX, isoY + size);
+                ctx.lineTo(isoX - size * 0.86, isoY + size * 0.5);
+                ctx.closePath();
+                ctx.fillStyle = '#38BDF8';
+                ctx.fill();
+                ctx.stroke();
+
+                // Sisi Kanan (Hijau Muda)
+                ctx.beginPath();
+                ctx.moveTo(isoX, isoY);
+                ctx.lineTo(isoX + size * 0.86, isoY - size * 0.5);
+                ctx.lineTo(isoX + size * 0.86, isoY + size * 0.5);
+                ctx.lineTo(isoX, isoY + size);
+                ctx.closePath();
+                ctx.fillStyle = '#4ADE80';
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Gambar dari belakang ke depan agar tumpukan 3D rapi
+            for (let z = 0; z < t; z++) {
+                for (let x = 0; x < p; x++) {
+                    for (let y = 0; y < l; y++) {
+                        drawUnitCube(x, y, z);
+                    }
+                }
+            }
+        }
+
+        // Aktivitas 3: Teka-teki Penguraian
+        function checkPuzzle(ans) {
+            const fb = document.getElementById('fb-act3');
+            if (ans === 4) {
+                fb.className = 'feedback-banner success';
+                fb.textContent = '🎉 Tepat sekali! Bangun tersebut diurai menjadi 1 kubus di atas + 3 kubus di bawah = 4 kubus satuan!';
+                triggerConfetti(35);
+            } else {
+                fb.className = 'feedback-banner retry';
+                fb.textContent = '🤔 Belum tepat, yuk hitung lagi kotak ungu di atas dan kotak biru di bawah!';
+            }
+        }
+
+        function saveNotes() {
+            appState.notes = document.getElementById('student-notes').value.trim();
+            showToast('📓 Catatan penemuanmu berhasil disimpan!');
+        }
+
+        /* ------------------------------------------------------------------
+           5. LOGIKA BAGIAN ASESMEN (8 SOAL BERVARIASI)
+           ------------------------------------------------------------------ */
+        const quizQuestions = [
+            {
+                type: 'Pilihan Ganda',
+                q: '1. Bangun ruang yang memiliki 6 sisi berbentuk persegi yang semuanya sama besar adalah ...',
+                options: ['Balok', 'Kubus', 'Prisma Segitiga', 'Tabung'],
+                answer: 1,
+                explanation: 'Kubus memiliki 6 sisi berbentuk persegi yang kongruen (sama bentuk dan ukuran).'
+            },
+            {
+                type: 'Benar / Salah',
+                q: '2. Pernyataan: "Sebuah balok memiliki 12 rusuk dan 8 titik sudut." Apakah pernyataan ini Benar atau Salah?',
+                options: ['Benar', 'Salah'],
+                answer: 0,
+                explanation: 'Benar! Balok dan kubus sama-sama memiliki 6 sisi, 12 rusuk, dan 8 titik sudut.'
+            },
+            {
+                type: 'Pilihan Ganda',
+                q: '3. Rani menyusun kubus satuan menjadi sebuah kubus besar dengan ukuran panjang 3 satuan, lebar 3 satuan, dan tinggi 3 satuan. Berapa banyak kubus satuan yang digunakan Rani?',
+                options: ['9 kubus satuan', '18 kubus satuan', '27 kubus satuan', '30 kubus satuan'],
+                answer: 2,
+                explanation: 'Jumlah kubus satuan = 3 × 3 × 3 = 27 kubus satuan.'
+            },
+            {
+                type: 'Pilihan Ganda',
+                q: '4. Jika sebuah kotak berbentuk balok dibuka mengikuti rusuk-rusuknya hingga menjadi lembaran datar, hasil uraian tersebut dinamakan ...',
+                options: ['Diagonal ruang', 'Jaring-jaring balok', 'Keliling balok', 'Titik sudut'],
+                answer: 1,
+                explanation: 'Jaring-jaring adalah rangkaian bangun datar hasil penguraian sisi-sisi bangun ruang.'
+            },
+            {
+                type: 'Isian Singkat',
+                q: '5. Sebuah balok disusun dari 2 lapisan kubus satuan. Setiap lapisan terdiri dari 6 kubus satuan. Berapa jumlah seluruh kubus satuan penyusun balok tersebut? (Tulis angkanya saja)',
+                correctText: '12',
+                explanation: '2 lapisan × 6 kubus satuan = 12 kubus satuan.'
+            },
+            {
+                type: 'Benar / Salah',
+                q: '6. Pernyataan: "Bangun ruang gabungan hanya dapat diurai dengan satu cara saja." Benar atau Salah?',
+                options: ['Benar', 'Salah'],
+                answer: 1,
+                explanation: 'Salah! Bangun gabungan bisa diurai secara mendatar maupun tegak dengan hasil jumlah satuan yang tetap sama.'
+            },
+            {
+                type: 'Menjodohkan',
+                q: '7. Pasangkan benda di sebelah kiri dengan bentuk bangun ruang yang sesuai di sebelah kanan!',
+                pairs: [
+                    { left: '🎲 Dadu', right: 'Kubus' },
+                    { left: '📦 Kotak Pasta Gigi', right: 'Balok' },
+                    { left: '🏠 Rumah-rumahan Mainan', right: 'Bangun Gabungan' }
+                ],
+                choices: ['Kubus', 'Balok', 'Bangun Gabungan'],
+                explanation: 'Dadu berbentuk kubus, kotak pasta gigi berbentuk balok, dan rumah mainan adalah gabungan balok dan prisma.'
+            },
+            {
+                type: 'Isian Singkat',
+                q: '8. Sebuah bangun gabungan huruf L terdiri dari sebuah kubus (8 kubus satuan) dan sebuah balok (10 kubus satuan). Berapa total kubus satuan seluruhnya? (Tulis angkanya saja)',
+                correctText: '18',
+                explanation: 'Total kubus satuan = 8 + 10 = 18 kubus satuan.'
+            }
+        ];
+
+        let currentQIndex = 0;
+        let correctCount = 0;
+        let questionAnswered = false;
+
+        function renderQuizQuestion() {
+            questionAnswered = false;
+            const item = quizQuestions[currentQIndex];
+            document.getElementById('quiz-counter').textContent = `Soal ${currentQIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-type-badge').textContent = item.type;
+            document.getElementById('quiz-progress').style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.style.display = 'none';
+            document.getElementById('btn-next-question').style.display = 'none';
+
+            const area = document.getElementById('quiz-question-area');
+            let html = `<h3 style="margin-bottom: 18px;">${item.q}</h3>`;
+
+            if (item.type === 'Pilihan Ganda' || item.type === 'Benar / Salah') {
+                item.options.forEach((opt, idx) => {
+                    const label = item.type === 'Pilihan Ganda' ? `${String.fromCharCode(65 + idx)}. ${opt}` : opt;
+                    html += `<button class="quiz-option" onclick="submitChoice(${idx}, this)">${label}</button>`;
+                });
+            } else if (item.type === 'Isian Singkat') {
+                html += `
+                    <div style="max-width: 340px;">
+                        <input type="text" id="short-ans-input" class="input-field" placeholder="Ketik jawabanmu..." autocomplete="off">
+                        <button class="btn btn-success btn-sm" style="margin-top: 12px;" onclick="submitShortAnswer()">✔️ Cek Jawaban</button>
+                    </div>
+                `;
+            } else if (item.type === 'Menjodohkan') {
+                item.pairs.forEach((pair, idx) => {
+                    html += `
+                        <div class="match-row">
+                            <strong>${pair.left}</strong>
+                            <span>➡️</span>
+                            <select class="match-select" id="match-sel-${idx}">
+                                <option value="">-- Pilih Bentuk --</option>
+                                ${item.choices.map(c => `<option value="${c}">${c}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                });
+                html += `<button class="btn btn-success btn-sm" style="margin-top: 10px;" onclick="submitMatching()">✔️ Cek Pasangan</button>`;
+            }
+
+            area.innerHTML = html;
+        }
+
+        function submitChoice(selectedIndex, btnEl) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const item = quizQuestions[currentQIndex];
+            const buttons = document.querySelectorAll('.quiz-option');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = (selectedIndex === item.answer);
+            if (isCorrect) {
+                btnEl.classList.add('correct');
+                correctCount++;
+                triggerConfetti(25);
+            } else {
+                btnEl.classList.add('wrong');
+                buttons[item.answer].classList.add('correct');
+            }
+            showQuestionFeedback(isCorrect, item.explanation);
+        }
+
+        function submitShortAnswer() {
+            if (questionAnswered) return;
+            const inputEl = document.getElementById('short-ans-input');
+            const val = inputEl.value.trim();
+            if (!val) {
+                showToast('✏️ Isi jawabanmu dulu ya!');
+                return;
+            }
+            questionAnswered = true;
+            inputEl.disabled = true;
+
+            const item = quizQuestions[currentQIndex];
+            const isCorrect = (val.toLowerCase() === item.correctText.toLowerCase());
+            if (isCorrect) {
+                correctCount++;
+                triggerConfetti(25);
+            }
+            showQuestionFeedback(isCorrect, item.explanation);
+        }
+
+        function submitMatching() {
+            if (questionAnswered) return;
+            const item = quizQuestions[currentQIndex];
+            let allSelected = true;
+            let allCorrect = true;
+
+            item.pairs.forEach((pair, idx) => {
+                const sel = document.getElementById(`match-sel-${idx}`);
+                if (!sel.value) allSelected = false;
+                if (sel.value !== pair.right) allCorrect = false;
+            });
+
+            if (!allSelected) {
+                showToast('🔗 Lengkapi semua pasangan terlebih dahulu ya!');
+                return;
+            }
+
+            questionAnswered = true;
+            item.pairs.forEach((_, idx) => {
+                document.getElementById(`match-sel-${idx}`).disabled = true;
+            });
+
+            if (allCorrect) {
+                correctCount++;
+                triggerConfetti(25);
+            }
+            showQuestionFeedback(allCorrect, item.explanation);
+        }
+
+        function showQuestionFeedback(isCorrect, explanation) {
+            const fb = document.getElementById('quiz-feedback');
+            fb.className = isCorrect ? 'feedback-banner success' : 'feedback-banner retry';
+            fb.innerHTML = isCorrect
+                ? `🌟 <strong>Hebat! Jawabanmu Benar!</strong><br>${explanation}`
+                : `💡 <strong>Kurang tepat, tetap semangat!</strong><br>${explanation}`;
+
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.style.display = 'inline-flex';
+            nextBtn.textContent = (currentQIndex === quizQuestions.length - 1) ? '🏁 Lihat Skor Akhir' : 'Soal Berikutnya ➡️';
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < quizQuestions.length - 1) {
+                currentQIndex++;
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const finalScore = Math.round((correctCount / quizQuestions.length) * 100);
+            appState.quizScore = finalScore;
+            appState.quizCompleted = true;
+
+            document.getElementById('quiz-container').style.display = 'none';
+            const resCard = document.getElementById('quiz-result-card');
+            resCard.style.display = 'block';
+
+            document.getElementById('result-score-text').textContent = `Nilai: ${finalScore}`;
+
+            let stars = '⭐';
+            let msg = `Terus semangat berlatih ya, ${appState.studentName || 'Sobat'}! Coba baca kembali materi lalu ulangi kuisnya.`;
+            if (finalScore >= 85) {
+                stars = '⭐⭐⭐';
+                msg = `Luar biasa, ${appState.studentName || 'Sobat'}! Kamu benar-benar ahli konstruksi dan penguraian kubus & balok!`;
+                triggerConfetti(90);
+            } else if (finalScore >= 60) {
+                stars = '⭐⭐';
+                msg = `Bagus sekali, ${appState.studentName || 'Sobat'}! Sedikit lagi menuju sempurna, kamu pasti bisa!`;
+                triggerConfetti(45);
+            }
+
+            document.getElementById('result-stars').textContent = stars;
+            document.getElementById('result-message').textContent = msg;
+
+            // Otomatis simpan ke rekap guru secara real-time
+            saveStudentRecordToRecap();
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            correctCount = 0;
+            document.getElementById('quiz-result-card').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            renderQuizQuestion();
+        }
+
+        /* ------------------------------------------------------------------
+           6. LOGIKA BAGIAN REFLEKSI & SERTIFIKAT RINGKASAN
+           ------------------------------------------------------------------ */
+        function selectFeeling(btn, label) {
+            document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            appState.feeling = label;
+        }
+
+        function setStarRating(count) {
+            appState.starUnderstanding = count;
+            document.querySelectorAll('.star-item').forEach((star, idx) => {
+                star.classList.toggle('active', idx < count);
+            });
+            const labels = ['', '1 Bintang (Perlu bimbingan)', '2 Bintang (Mulai paham)', '3 Bintang (Cukup paham)', '4 Bintang (Sangat paham)', '5 Bintang (Siap membantu teman!)'];
+            document.getElementById('star-label').textContent = labels[count];
+        }
+
+        function generateSummaryReport() {
+            appState.refQ1 = document.getElementById('ref-q1').value.trim() || '-';
+            appState.refQ2 = document.getElementById('ref-q2').value.trim() || '-';
+            appState.refQ3 = document.getElementById('ref-q3').value.trim() || '-';
+
+            const name = appState.studentName || 'Siswa Kelas 6';
+            const starsText = appState.starUnderstanding > 0 ? '⭐'.repeat(appState.starUnderstanding) : 'Belum diisi';
+
+            const summaryHtml = `
+                <p><strong>👤 Nama Siswa:</strong> ${name}</p>
+                <p><strong>🏆 Skor Asesmen:</strong> ${appState.quizCompleted ? appState.quizScore + ' / 100' : 'Belum menyelesaikan asesmen'}</p>
+                <p><strong>😊 Perasaan Hari Ini:</strong> ${appState.feeling}</p>
+                <p><strong>🌟 Tingkat Pemahaman:</strong> ${starsText}</p>
+                <p><strong>📓 Catatan Eksplorasi:</strong> ${appState.notes || '-'}</p>
+                <p><strong>💡 Hal Paling Menarik:</strong> ${appState.refQ1}</p>
+                <p><strong>🧩 Bagian yang Masih Sulit:</strong> ${appState.refQ2}</p>
+                <p><strong>🚀 Rencana Belajar Selanjutnya:</strong> ${appState.refQ3}</p>
+            `;
+
+            document.getElementById('summary-details').innerHTML = summaryHtml;
+            const reportBox = document.getElementById('summary-report-box');
+            reportBox.style.display = 'block';
+
+            saveStudentRecordToRecap();
+            triggerConfetti(60);
+            showToast('🏅 Hasil belajarmu tersimpan & dikirim ke Dasbor Guru!');
+        }
+
+        /* ------------------------------------------------------------------
+           7. DASBOR GURU: SINKRONISASI REAL-TIME & EKSPOR EXCEL / PDF / WORD
+           ------------------------------------------------------------------ */
+        function saveStudentRecordToRecap() {
+            const name = appState.studentName || 'Siswa Tanpa Nama';
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            const newRecord = {
+                name: name,
+                score: appState.quizCompleted ? appState.quizScore : 0,
+                feeling: appState.feeling,
+                stars: appState.starUnderstanding,
+                reflection: appState.refQ1 || appState.notes || 'Aktif bereksplorasi',
+                timestamp: `Hari ini, ${timeStr}`
+            };
+
+            // Perbarui jika nama sudah ada, atau tambahkan baru
+            const existingIdx = studentRecords.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
+            if (existingIdx >= 0) {
+                studentRecords[existingIdx] = newRecord;
+            } else {
+                studentRecords.unshift(newRecord);
+            }
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(studentRecords));
+            } catch (e) {}
+
+            // Siarkan pembaruan real-time ke tab lain
+            if (syncChannel) {
+                syncChannel.postMessage({ type: 'SYNC_RECORDS', records: studentRecords });
+            }
+
+            // Sinkronisasi ke Cloud Endpoint jika guru mengaktifkannya
+            if (appState.cloudUrl) {
+                fetch(appState.cloudUrl, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(studentRecords)
+                }).catch(err => console.warn('Gagal mengirim ke cloud:', err));
+            }
+
+            renderTeacherTable();
+        }
+
+        function saveCloudEndpoint() {
+            const url = document.getElementById('cloud-endpoint-input').value.trim();
+            if (!url) {
+                showToast('⚠️ Masukkan URL database cloud terlebih dahulu.');
+                return;
+            }
+            appState.cloudUrl = url;
+            document.getElementById('cloud-status-text').textContent = 'Terhubung ke Cloud Database';
+            showToast('☁️ Berhasil terhubung ke Cloud Database!');
+            syncFromCloud(true);
+        }
+
+        function syncFromCloud(notify) {
+            if (!appState.cloudUrl) {
+                if (notify) showToast('🔄 Data lokal & antar-tab sudah paling mutakhir!');
+                return;
+            }
+            fetch(appState.cloudUrl)
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        studentRecords = data;
+                        renderTeacherTable();
+                        if (notify) showToast('☁️ Data berhasil disinkronkan dari Cloud!');
+                    }
+                })
+                .catch(() => {
+                    if (notify) showToast('⚠️ Tidak dapat menjangkau server cloud, menggunakan data lokal.');
+                });
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('recap-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = studentRecords.map((rec, index) => {
+                const predikat = rec.score >= 85 ? 'Sangat Baik (A)' : (rec.score >= 70 ? 'Baik (B)' : 'Perlu Bimbingan (C)');
+                const starStr = rec.stars > 0 ? '⭐'.repeat(rec.stars) : '-';
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${rec.name}</strong></td>
+                        <td><span style="background: var(--sky-light); color: var(--sky-dark); padding: 4px 10px; border-radius: 8px; font-weight: 800;">${rec.score}</span></td>
+                        <td>${predikat}</td>
+                        <td>${rec.feeling}</td>
+                        <td>${starStr}</td>
+                        <td>${rec.reflection}</td>
+                        <td><small>${rec.timestamp}</small></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Ekspor ke Excel (.xls)
+        function exportToExcel() {
+            const tableHtml = document.getElementById('teacher-recap-table').outerHTML;
+            const fullHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+                <head><meta charset="UTF-8"></head>
+                <body>
+                    <h3>Rekap Nilai Matematika Kelas 6 - SD Negeri 62 Pekanbaru</h3>
+                    <p>Materi: Konstruksi dan Penguraian Kubus, Balok | Guru: AUZAR, S.Pd.</p>
+                    ${tableHtml}
+                </body></html>
+            `;
+            downloadBlob(fullHtml, 'Rekap_Nilai_Kubus_Balok_Kelas6.xls', 'application/vnd.ms-excel');
+            showToast('📗 File Excel berhasil diunduh!');
+        }
+
+        // Ekspor ke Word (.doc)
+        function exportToWord() {
+            const tableHtml = document.getElementById('teacher-recap-table').outerHTML;
+            const fullHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+                <head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:8px;}</style></head>
+                <body>
+                    <h2>LAPORAN REKAP HASIL BELAJAR SISWA</h2>
+                    <p><strong>Sekolah:</strong> SD Negeri 62 Pekanbaru<br>
+                    <strong>Mata Pelajaran:</strong> Matematika (Kelas 6 / Fase C)<br>
+                    <strong>Materi:</strong> Konstruksi dan Penguraian Kubus, Balok<br>
+                    <strong>Guru:</strong> AUZAR, S.Pd.</p>
+                    ${tableHtml}
+                </body></html>
+            `;
+            downloadBlob(fullHtml, 'Laporan_Hasil_Belajar_Kelas6.doc', 'application/msword');
+            showToast('📘 File Word berhasil diunduh!');
+        }
+
+        // Ekspor ke PDF (Menggunakan dialog cetak bersih siap simpan PDF)
+        function exportToPDF() {
+            showToast('📕 Membuka pratinjau cetak — pilih "Simpan sebagai PDF"!');
+            setTimeout(() => window.print(), 500);
+        }
+
+        function downloadBlob(content, filename, mimeType) {
+            const blob = new Blob(['\ufeff', content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /* ------------------------------------------------------------------
+           8. EFEK ANIMASI KONFETI RINGAN (TANPA LIBRARY EKSTERNAL)
+           ------------------------------------------------------------------ */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function triggerConfetti(count = 50) {
+            const colors = ['#38BDF8', '#FACC15', '#4ADE80', '#FB923C', '#C084FC'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -10 - Math.random() * 60,
+                    size: 7 + Math.random() * 7,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: 2.5 + Math.random() * 3.5,
+                    speedX: (Math.random() - 0.5) * 3,
+                    rot: Math.random() * 360
+                });
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach((p, idx) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rot += 4;
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rot * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                confettiCtx.restore();
+
+                if (p.y > confettiCanvas.height + 20) {
+                    confettiParticles.splice(idx, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderQuizQuestion();
+            updateBuilder();
+            loadInitialRecords();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
